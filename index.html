@@ -1,200 +1,697 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>AI Home Station - Complete AI Revenue Platform</title>
-      
-      <!-- Bootstrap CSS -->
-      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-      <!-- FontAwesome Icons -->
-      <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-      <!-- Chart.js -->
-      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-      
-      <style>
-                :root {
-                              --primary-color: #2563eb;
-                              --secondary-color: #1e40af;
-                              --accent-color: #3b82f6;
-                              --success-color: #10b981;
-                              --warning-color: #f59e0b;
-                              --danger-color: #ef4444;
-                              --dark-color: #1f2937;
-                              --light-color: #f8fafc;
-                }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Home Station - Complete AI Revenue Platform</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+      :root {
+        --primary-color: #2563eb;
+        --secondary-color: #1e40af;
+        --accent-color: #3b82f6;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --danger-color: #ef4444;
+        --dark-color: #1f2937;
+        --light-color: #f8fafc;
+      }
 
-                body {
-                              font-family: 'Inter', system-ui, -apple-system, sans-serif;
-                              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                              min-height: 100vh;
-                }
+      body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
 
-                .navbar-brand {
-                              font-weight: 700;
-                              font-size: 1.5rem;
-                }
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
 
-                .card {
-                              border: none;
-                              box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-                              transition: transform 0.3s ease, box-shadow 0.3s ease;
-                }
+      .card {
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
 
-                .card:hover {
-                              transform: translateY(-5px);
-                              box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-                }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      }
 
-                .stats-card {
-                              background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-                              color: white;
-                              border-radius: 15px;
-                }
+      .stats-card {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        border-radius: 15px;
+      }
 
-                .revenue-card {
-                              background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
-                              color: white;
-                              border-radius: 15px;
-                }
+      .revenue-card {
+        background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
+        color: white;
+        border-radius: 15px;
+      }
 
-                .btn-gradient {
-                              background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
-                              border: none;
-                              color: white;
-                              transition: all 0.3s ease;
-                }
+      .btn-gradient {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+        border: none;
+        color: white;
+        transition: all 0.3s ease;
+      }
 
-                .btn-gradient:hover {
-                              transform: translateY(-2px);
-                              box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
-                              color: white;
-                }
+      .btn-gradient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        color: white;
+      }
 
-                .sidebar {
-                              background: rgba(255, 255, 255, 0.95);
-                              backdrop-filter: blur(10px);
-                              border-radius: 15px;
-                              margin: 20px;
-                              padding: 20px;
-                }
+      .sidebar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        margin: 20px;
+        padding: 20px;
+      }
 
-                .content-area {
-                              background: rgba(255, 255, 255, 0.95);
-                              backdrop-filter: blur(10px);
-                              border-radius: 15px;
-                              margin: 20px;
-                              padding: 30px;
-                              min-height: 80vh;
-                }
+      .content-area {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        margin: 20px;
+        padding: 30px;
+        min-height: 80vh;
+      }
 
-                .nav-pills .nav-link {
-                              border-radius: 10px;
-                              margin: 5px 0;
-                              transition: all 0.3s ease;
-                }
+      .nav-pills .nav-link {
+        border-radius: 10px;
+        margin: 5px 0;
+        transition: all 0.3s ease;
+      }
 
-                .nav-pills .nav-link.active {
-                              background: var(--primary-color);
-                }
+      .nav-pills .nav-link.active {
+        background: var(--primary-color);
+      }
 
-                .nav-pills .nav-link:not(.active):hover {
-                              background: rgba(37, 99, 235, 0.1);
-                }
+      .nav-pills .nav-link:not(.active):hover {
+        background: rgba(37, 99, 235, 0.1);
+      }
 
-                .metric-card {
-                              text-align: center;
-                              padding: 20px;
-                              border-radius: 15px;
-                              margin: 10px 0;
-                }
+      .metric-card {
+        text-align: center;
+        padding: 20px;
+        border-radius: 15px;
+        margin: 10px 0;
+      }
 
-                .chart-container {
-                              position: relative;
-                              height: 300px;
-                              margin: 20px 0;
-                }
+      .chart-container {
+        position: relative;
+        height: 300px;
+        margin: 20px 0;
+      }
 
-                .compliance-badge {
-                              display: inline-block;
-                              padding: 8px 16px;
-                              border-radius: 20px;
-                              font-size: 0.8rem;
-                              font-weight: 600;
-                              margin: 5px;
-                }
+      .compliance-badge {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin: 5px;
+      }
 
-                .compliance-gdpr { background: #e3f2fd; color: #1565c0; }
-                .compliance-ccpa { background: #f3e5f5; color: #7b1fa2; }
-                .compliance-ftc { background: #e8f5e8; color: #2e7d32; }
+      .compliance-gdpr { background: #e3f2fd; color: #1565c0; }
+      .compliance-ccpa { background: #f3e5f5; color: #7b1fa2; }
+      .compliance-ftc { background: #e8f5e8; color: #2e7d32; }
 
-                .ai-tool-card {
-                              border-left: 4px solid var(--accent-color);
-                              transition: all 0.3s ease;
-                }
+      .ai-tool-card {
+        border-left: 4px solid var(--accent-color);
+        transition: all 0.3s ease;
+      }
 
-                .ai-tool-card:hover {
-                              border-left-color: var(--success-color);
-                              background: rgba(37, 99, 235, 0.05);
-                }
+      .ai-tool-card:hover {
+        border-left-color: var(--success-color);
+        background: rgba(37, 99, 235, 0.05);
+      }
 
-                .revenue-stream {
-                              background: linear-gradient(45deg, #f0f9ff, #e0f2fe);
-                              border-radius: 10px;
-                              padding: 20px;
-                              margin: 15px 0;
-                              border-left: 4px solid var(--success-color);
-                }
+      .revenue-stream {
+        background: linear-gradient(45deg, #f0f9ff, #e0f2fe);
+        border-radius: 10px;
+        padding: 20px;
+        margin: 15px 0;
+        border-left: 4px solid var(--success-color);
+      }
 
-                .alert-compliance {
-                              background: linear-gradient(45deg, #fef7cd, #fef3c7);
-                              border: 1px solid #f59e0b;
-                              border-radius: 10px;
-                }
+      .alert-compliance {
+        background: linear-gradient(45deg, #fef7cd, #fef3c7);
+        border: 1px solid #f59e0b;
+        border-radius: 10px;
+      }
 
-                @media (max-width: 768px) {
-                              .sidebar {
-                                                margin: 10px;
-                                                padding: 15px;
-                              }
+      @media (max-width: 768px) {
+        .sidebar {
+          margin: 10px;
+          padding: 15px;
+        }
 
-                              .content-area {
-                                                margin: 10px;
-                                                padding: 20px;
-                              }
-                }
-            </style>
+        .content-area {
+          margin: 10px;
+          padding: 20px;
+        }
+      }
+    </style>
   </head>
   <body>
-        <!-- Navigation -->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-                  <div class="container">
-                                <a class="navbar-brand" href="#">
-                                                  <i class="fas fa-brain me-2"></i>i>AI Home Station
-                                </a>a>
-                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                                                  <span class="navbar-toggler-icon"></span>span>
-                                </button>button>
-                                <div class="collapse navbar-collapse" id="navbarNav">
-                                                  <ul class="navbar-nav ms-auto">
-                                                                        <li class="nav-item">
-                                                                                                  <a class="nav-link" href="#"><i class="fas fa-user me-1"></i>i>Profile</a>a>
-                                                                        </li>li>
-                                                                        <li class="nav-item">
-                                                                                                  <a class="nav-link" href="#"><i class="fas fa-cog me-1"></i>i>Settings</a>a>
-                                                                        </li>li>
-                                                                        <li class="nav-item">
-                                                                                                  <a class="nav-link" href="#"><i class="fas fa-sign-out-alt me-1"></i>i>Logout</a>a>
-                                                                        </li>li>
-                                                  </ul>ul>
-                                </div>div>
-                  </div>div>
-        </nav>nav>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <i class="fas fa-brain me-2"></i>AI Home Station
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#"><i class="fas fa-user me-1"></i>Profile</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#"><i class="fas fa-cog me-1"></i>Settings</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
 
-        <div class="container-fluid">
-                  <div class="row">
-                                <!-- Sidebar -->
-                    
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3">
+          <div class="sidebar">
+            <h5 class="mb-4"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</h5>
+            <ul class="nav nav-pills flex-column">
+              <li class="nav-item">
+                <a class="nav-link active" href="#overview" data-section="overview">
+                  <i class="fas fa-chart-line me-2"></i>Overview
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#revenue" data-section="revenue">
+                  <i class="fas fa-dollar-sign me-2"></i>Revenue Streams
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#ai-tools" data-section="ai-tools">
+                  <i class="fas fa-robot me-2"></i>AI Tools
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#analytics" data-section="analytics">
+                  <i class="fas fa-chart-bar me-2"></i>Analytics
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#compliance" data-section="compliance">
+                  <i class="fas fa-shield-alt me-2"></i>Compliance
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#settings" data-section="settings">
+                  <i class="fas fa-cog me-2"></i>Settings
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9">
+          <div class="content-area">
+            <!-- Overview Section -->
+            <div id="overview" class="content-section">
+              <h2 class="mb-4">AI Revenue Dashboard</h2>
+              
+              <!-- Stats Cards -->
+              <div class="row mb-4">
+                <div class="col-md-3">
+                  <div class="card stats-card">
+                    <div class="card-body text-center">
+                      <i class="fas fa-dollar-sign fa-2x mb-2"></i>
+                      <h3 id="totalRevenue">$12,450</h3>
+                      <p class="mb-0">Total Revenue</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card stats-card">
+                    <div class="card-body text-center">
+                      <i class="fas fa-chart-line fa-2x mb-2"></i>
+                      <h3 id="monthlyGrowth">+23%</h3>
+                      <p class="mb-0">Monthly Growth</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card stats-card">
+                    <div class="card-body text-center">
+                      <i class="fas fa-users fa-2x mb-2"></i>
+                      <h3 id="activeUsers">1,247</h3>
+                      <p class="mb-0">Active Users</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card stats-card">
+                    <div class="card-body text-center">
+                      <i class="fas fa-robot fa-2x mb-2"></i>
+                      <h3 id="aiTools">15</h3>
+                      <p class="mb-0">AI Tools Active</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Revenue Chart -->
+              <div class="card">
+                <div class="card-header">
+                  <h5><i class="fas fa-chart-area me-2"></i>Revenue Trends</h5>
+                </div>
+                <div class="card-body">
+                  <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Revenue Streams Section -->
+            <div id="revenue" class="content-section" style="display: none;">
+              <h2 class="mb-4">Revenue Streams</h2>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="revenue-stream">
+                    <h5><i class="fas fa-code me-2"></i>AI Code Generation</h5>
+                    <p class="text-muted">Automated code generation and development tools</p>
+                    <div class="d-flex justify-content-between">
+                      <span class="h4 text-success">$3,240</span>
+                      <span class="badge bg-success">+15%</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="revenue-stream">
+                    <h5><i class="fas fa-pen-fancy me-2"></i>Content Creation</h5>
+                    <p class="text-muted">AI-powered content generation and editing</p>
+                    <div class="d-flex justify-content-between">
+                      <span class="h4 text-success">$2,890</span>
+                      <span class="badge bg-success">+22%</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="revenue-stream">
+                    <h5><i class="fas fa-chart-bar me-2"></i>Data Analytics</h5>
+                    <p class="text-muted">AI-driven business intelligence and insights</p>
+                    <div class="d-flex justify-content-between">
+                      <span class="h4 text-success">$1,980</span>
+                      <span class="badge bg-success">+8%</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="revenue-stream">
+                    <h5><i class="fas fa-comments me-2"></i>Customer Support</h5>
+                    <p class="text-muted">AI chatbots and automated support systems</p>
+                    <div class="d-flex justify-content-between">
+                      <span class="h4 text-success">$4,340</span>
+                      <span class="badge bg-success">+31%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Tools Section -->
+            <div id="ai-tools" class="content-section" style="display: none;">
+              <h2 class="mb-4">AI Tools & Services</h2>
+              
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <div class="card ai-tool-card">
+                    <div class="card-body">
+                      <h5><i class="fas fa-code me-2"></i>Code Generator</h5>
+                      <p class="text-muted">Generate code in multiple languages</p>
+                      <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">Active</span>
+                        <button class="btn btn-sm btn-gradient">Configure</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <div class="card ai-tool-card">
+                    <div class="card-body">
+                      <h5><i class="fas fa-pen-fancy me-2"></i>Content Writer</h5>
+                      <p class="text-muted">AI-powered content creation</p>
+                      <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">Active</span>
+                        <button class="btn btn-sm btn-gradient">Configure</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <div class="card ai-tool-card">
+                    <div class="card-body">
+                      <h5><i class="fas fa-image me-2"></i>Image Generator</h5>
+                      <p class="text-muted">Create images from text descriptions</p>
+                      <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">Active</span>
+                        <button class="btn btn-sm btn-gradient">Configure</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <div class="card ai-tool-card">
+                    <div class="card-body">
+                      <h5><i class="fas fa-chart-line me-2"></i>Analytics AI</h5>
+                      <p class="text-muted">Predictive analytics and insights</p>
+                      <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">Active</span>
+                        <button class="btn btn-sm btn-gradient">Configure</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <div class="card ai-tool-card">
+                    <div class="card-body">
+                      <h5><i class="fas fa-comments me-2"></i>Chat Bot</h5>
+                      <p class="text-muted">Intelligent customer support</p>
+                      <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">Active</span>
+                        <button class="btn btn-sm btn-gradient">Configure</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <div class="card ai-tool-card">
+                    <div class="card-body">
+                      <h5><i class="fas fa-search me-2"></i>SEO Optimizer</h5>
+                      <p class="text-muted">AI-powered SEO optimization</p>
+                      <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">Active</span>
+                        <button class="btn btn-sm btn-gradient">Configure</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics" class="content-section" style="display: none;">
+              <h2 class="mb-4">Analytics & Insights</h2>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h5><i class="fas fa-chart-pie me-2"></i>Revenue Distribution</h5>
+                    </div>
+                    <div class="card-body">
+                      <div class="chart-container">
+                        <canvas id="pieChart"></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h5><i class="fas fa-chart-bar me-2"></i>User Engagement</h5>
+                    </div>
+                    <div class="card-body">
+                      <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compliance Section -->
+            <div id="compliance" class="content-section" style="display: none;">
+              <h2 class="mb-4">Compliance & Legal</h2>
+              
+              <div class="alert alert-compliance">
+                <h5><i class="fas fa-exclamation-triangle me-2"></i>Compliance Status</h5>
+                <p class="mb-2">Your AI platform is currently compliant with major regulations:</p>
+                <div class="mb-3">
+                  <span class="compliance-badge compliance-gdpr">GDPR Compliant</span>
+                  <span class="compliance-badge compliance-ccpa">CCPA Compliant</span>
+                  <span class="compliance-badge compliance-ftc">FTC Guidelines</span>
+                </div>
+                <p class="mb-0"><strong>Next Review:</strong> March 15, 2024</p>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h5><i class="fas fa-shield-alt me-2"></i>Data Protection</h5>
+                    </div>
+                    <div class="card-body">
+                      <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Data encryption at rest</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Secure data transmission</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Regular security audits</li>
+                        <li><i class="fas fa-check text-success me-2"></i>User consent management</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h5><i class="fas fa-gavel me-2"></i>Legal Framework</h5>
+                    </div>
+                    <div class="card-body">
+                      <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Terms of Service updated</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Privacy Policy current</li>
+                        <li><i class="fas fa-check text-success me-2"></i>AI usage disclosure</li>
+                        <li><i class="fas fa-check text-success me-2"></i>User rights protected</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="content-section" style="display: none;">
+              <h2 class="mb-4">Settings & Configuration</h2>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h5><i class="fas fa-user-cog me-2"></i>Account Settings</h5>
+                    </div>
+                    <div class="card-body">
+                      <form>
+                        <div class="mb-3">
+                          <label class="form-label">Company Name</label>
+                          <input type="text" class="form-control" value="AI Home Station">
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">Email</label>
+                          <input type="email" class="form-control" value="admin@aihomestation.com">
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">API Key</label>
+                          <input type="password" class="form-control" value="••••••••••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-gradient">Save Changes</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h5><i class="fas fa-cog me-2"></i>AI Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                      <div class="mb-3">
+                        <label class="form-label">AI Model</label>
+                        <select class="form-select">
+                          <option>GPT-4</option>
+                          <option>Claude-3</option>
+                          <option>Gemini Pro</option>
+                        </select>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label">Response Length</label>
+                        <input type="range" class="form-range" min="100" max="2000" value="500">
+                      </div>
+                      <div class="mb-3">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" checked>
+                          <label class="form-check-label">Enable auto-save</label>
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn-gradient">Update Configuration</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+      // Navigation functionality
+      document.addEventListener('DOMContentLoaded', function() {
+        const navLinks = document.querySelectorAll('.nav-link[data-section]');
+        const contentSections = document.querySelectorAll('.content-section');
+
+        navLinks.forEach(link => {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Remove active class from all nav links
+            navLinks.forEach(nl => nl.classList.remove('active'));
+            // Add active class to clicked link
+            this.classList.add('active');
+            
+            // Hide all content sections
+            contentSections.forEach(section => section.style.display = 'none');
+            
+            // Show selected section
+            const targetSection = this.getAttribute('data-section');
+            document.getElementById(targetSection).style.display = 'block';
+          });
+        });
+
+        // Initialize charts
+        initializeCharts();
+      });
+
+      function initializeCharts() {
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+          type: 'line',
+          data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+              label: 'Revenue ($)',
+              data: [8500, 9200, 10800, 11200, 12450, 11800],
+              borderColor: '#2563eb',
+              backgroundColor: 'rgba(37, 99, 235, 0.1)',
+              tension: 0.4,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+
+        // Pie Chart
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        new Chart(pieCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Code Generation', 'Content Creation', 'Analytics', 'Support'],
+            datasets: [{
+              data: [3240, 2890, 1980, 4340],
+              backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#ef4444']
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            }
+          }
+        });
+
+        // Bar Chart
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+              label: 'Active Users',
+              data: [1200, 1350, 1100, 1400, 1600, 1800, 1500],
+              backgroundColor: '#3b82f6'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      }
+
+      // Simulate real-time data updates
+      setInterval(function() {
+        // Update random metrics
+        const totalRevenue = document.getElementById('totalRevenue');
+        const currentRevenue = parseInt(totalRevenue.textContent.replace('$', '').replace(',', ''));
+        const newRevenue = currentRevenue + Math.floor(Math.random() * 100);
+        totalRevenue.textContent = '$' + newRevenue.toLocaleString();
+
+        const monthlyGrowth = document.getElementById('monthlyGrowth');
+        const currentGrowth = parseInt(monthlyGrowth.textContent.replace('+', '').replace('%', ''));
+        const newGrowth = currentGrowth + Math.floor(Math.random() * 3) - 1;
+        monthlyGrowth.textContent = '+' + Math.max(0, newGrowth) + '%';
+      }, 5000);
+    </script>
   </body>
-      </style></title>
-  </head>
+</html>
