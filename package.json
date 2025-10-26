@@ -1,0 +1,26 @@
+{
+  "name": "ai-home-station-platform",
+  "version": "1.0.0",
+  "description": "Complete AI Home Station platform for maximizing online income with AI tools, analytics, and compliance features",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "build": "echo 'Static site - no build required'",
+    "deploy": "echo 'Deploy to your preferred hosting service'"
+  },
+  "keywords": [
+    "ai",
+    "revenue",
+    "dashboard",
+    "platform",
+    "compliance",
+    "analytics"
+  ],
+  "author": "AI Home Station",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aaj441/ai-home-station-platform.git"
+  },
+  "homepage": "https://aaj441.github.io/ai-home-station-platform"
+}
